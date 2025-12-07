@@ -1,0 +1,326 @@
+﻿<Window x:Class="WpfApp10.MainWindow"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         Title="Каса Аерофлоту" Height="650" Width="1000"
+         WindowStartupLocation="CenterScreen"
+         Background="#F5F7FA">
+
+    <Window.Resources>
+    
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#0066CC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#0052A3"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#003D7A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LogoutButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#DC3545"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="BorderBrush" Value="#DDD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="BorderBrush" Value="#0066CC"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#0066CC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Комбо просто наслідує стилі текстбокса -->
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="BorderBrush" Value="#DDD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style x:Key="ModernGroupBox" TargetType="GroupBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E6ED"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Border Background="White" 
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8"
+                                    Padding="12,8,12,12"
+                                    Grid.RowSpan="2"/>
+                            <ContentPresenter ContentTemplate="{TemplateBinding HeaderTemplate}" 
+                                              Content="{TemplateBinding Header}"
+                                              Margin="12,6,12,10"
+                                              TextBlock.Foreground="#0066CC"
+                                              TextBlock.FontWeight="Bold"/>
+                            <ContentPresenter Grid.Row="1" 
+                                              Margin="12,0,12,12"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="HeaderTextBlock" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <Style x:Key="InfoTextBlock" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,16"
+                Background="White" CornerRadius="8" Padding="16"
+                BorderBrush="#E0E6ED" BorderThickness="1">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" 
+                           HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding CurrentUser.Username, StringFormat='Користувач: {0}'}"
+                               Foreground="#666" FontSize="12" Margin="0,0,16,0"
+                               VerticalAlignment="Center"/>
+                    <Button Content="Вихід" Style="{StaticResource LogoutButton}" 
+                           Width="80" Click="Logout_Click"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="✈ Каса Аерофлоту" FontSize="26" FontWeight="Bold"
+                               Foreground="#0066CC"/>
+                    <TextBlock Text="Система онлайн-бронювання квитків" FontSize="11"
+                               Foreground="#999" Margin="0,2,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Left panel -->
+        <ScrollViewer Grid.Row="1" Grid.Column="0" Margin="0,0,12,0"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Flight Info Section -->
+                <GroupBox Header="ℹ Інформація про рейс" Style="{StaticResource ModernGroupBox}"
+                          Margin="0,0,0,12">
+                    
+                    <StackPanel>
+                        
+                        <TextBlock Style="{StaticResource InfoTextBlock}"
+                                   Text="{Binding SelectedFlight.FlightNumber, 
+                                          TargetNullValue='Рейс не вибрано',
+                                          StringFormat='Рейс: {0}'}"/>
+                        <TextBlock Style="{StaticResource InfoTextBlock}"
+                                   Text="{Binding SelectedFlight.Route, 
+                                          TargetNullValue='Маршрут: -',
+                                          StringFormat='Маршрут: {0}'}"/>
+                        <TextBlock Style="{StaticResource InfoTextBlock}"
+                                   Text="{Binding SelectedFlight.IntermediateStops, 
+                                          TargetNullValue='Проміжні посадки: -',
+                                          StringFormat='Проміжні посадки: {0}'}"/>
+                        <TextBlock Style="{StaticResource InfoTextBlock}"
+                                   Text="{Binding SelectedFlight.DepartureTime, 
+                                          StringFormat='Час відправлення: {0:hh\\:mm}'}"/>
+                        <TextBlock Style="{StaticResource InfoTextBlock}"
+                                   Text="{Binding SelectedFlight.DaysOfWeek, 
+                                          TargetNullValue='Дні польоту: -',
+                                          StringFormat='Дні польоту: {0}'}"/>
+
+                        <!-- 🔥 ЦІНА РЕЙСУ -->
+                        <TextBlock Style="{StaticResource InfoTextBlock}"
+                                   Text="{Binding SelectedFlight.Price,
+                                          TargetNullValue='Ціна: -',
+                                          StringFormat='Ціна: {0} ₴'}"/>
+
+                        <TextBlock Foreground="#27AE60" FontSize="13" FontWeight="Bold"
+                                   Margin="0,8,0,12"
+                                   Text="{Binding SelectedFlight.FreeSeats, 
+                                          StringFormat='✓ Вільних місць: {0}'}"/>
+
+                        <TextBlock Text="Кількість квитків:" Style="{StaticResource HeaderTextBlock}"/>
+                        <TextBox x:Name="TicketsTextBox" Style="{StaticResource ModernTextBox}"
+                                 Text="1" Margin="0,0,0,12"/>
+
+                        <Button Content="➞ Оформити квитки" Style="{StaticResource ModernButton}"
+                                Margin="0,0,0,0" Width="100" Height="38"
+                                Click="BookTickets_Click" FontSize="13"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Search Section -->
+                <GroupBox Header="🔍 Пошук найближчого рейсу" 
+                          Style="{StaticResource ModernGroupBox}"
+                          Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Пункт призначення:" Style="{StaticResource HeaderTextBlock}"/>
+                        <ComboBox x:Name="DestinationComboBox"
+                                  ItemsSource="{Binding Destinations}"
+                                  Style="{StaticResource ModernComboBox}"
+                                  Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Початковий час (ГГ:ХХ):" Style="{StaticResource HeaderTextBlock}"/>
+                        <TextBox x:Name="FromTimeTextBox" Text="08:00"
+                                 Style="{StaticResource ModernTextBox}"
+                                 Margin="0,0,0,12"/>
+
+                        <Button Content="Знайти найближчий рейс" 
+                                Style="{StaticResource ModernButton}"
+                                Click="FindNearestFlight_Click" Width="100" Height="36"
+                                FontSize="13"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Boarding List Section -->
+                <GroupBox Header="📋 Посадкова відомість" Style="{StaticResource ModernGroupBox}">
+                    <StackPanel>
+                        <Button Content="Показати для вибраного рейсу"
+                                Style="{StaticResource ModernButton}"
+                                Click="ShowBoardingList_Click" Width="100" Height="36"
+                                FontSize="13"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Right panel -->
+        <Border Grid.Row="1" Grid.Column="1"
+                Background="White" CornerRadius="8" BorderBrush="#E0E6ED" BorderThickness="1"
+                Padding="12">
+            <TabControl>
+                <TabItem Header="✈ Усі рейси">
+                    <DataGrid x:Name="FlightsDataGrid"
+                              ItemsSource="{Binding Flights}"
+                              SelectedItem="{Binding SelectedFlight, Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              Background="White"
+                              RowBackground="White"
+                              AlternatingRowBackground="#F9FBFD"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#E8EEF5"
+                              BorderBrush="#E0E6ED"
+                              BorderThickness="1"
+                              FontSize="12"
+                              Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Рейс" Binding="{Binding FlightNumber}" 
+                                               Width="70" Foreground="#0066CC" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="Звідки" Binding="{Binding From}" Width="*"/>
+                            <DataGridTextColumn Header="Куди" Binding="{Binding To}" Width="*"/>
+                            <DataGridTextColumn Header="Проміжні посадки" 
+                                               Binding="{Binding IntermediateStops}" Width="120"/>
+                            <DataGridTextColumn Header="Час" 
+                                               Binding="{Binding DepartureTime, StringFormat=\{0:hh\\:mm\}}" 
+                                               Width="60"/>
+                            <DataGridTextColumn Header="Дні польоту" Binding="{Binding DaysOfWeek}" 
+                                               Width="100"/>
+
+                            <!-- 🔥 КОЛОНКА ЦІНИ -->
+                            <DataGridTextColumn Header="Ціна (₴)" 
+                                               Binding="{Binding Price, StringFormat='{}{0} ₴'}"
+                                               Width="90" 
+                                               FontWeight="Bold" 
+                                               Foreground="#D35400"/>
+
+                            <DataGridTextColumn Header="Вільних місць" Binding="{Binding FreeSeats}" 
+                                               Width="80" Foreground="#27AE60" FontWeight="Bold"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+
+                <TabItem Header="🎫 Мої рейси">
+                    <DataGrid ItemsSource="{Binding UserBookings}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              Background="White"
+                              RowBackground="White"
+                              AlternatingRowBackground="#F9FBFD"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#E8EEF5"
+                              BorderBrush="#E0E6ED"
+                              BorderThickness="1"
+                              FontSize="12"
+                              Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Рейс" Binding="{Binding FlightNumber}" 
+                                               Width="70" Foreground="#0066CC" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="Маршрут" Binding="{Binding Route}" Width="*"/>
+                            <DataGridTextColumn Header="Квитків" Binding="{Binding Tickets}" 
+                                               Width="70"/>
+                            <DataGridTextColumn Header="Бронювання" 
+                                               Binding="{Binding BookingTime, StringFormat=\{0:g\}}" 
+                                               Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+            </TabControl>
+        </Border>
+    </Grid>
+</Window>
