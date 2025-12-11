@@ -1,0 +1,136 @@
+﻿<Window x:Class="WpfApp10.BoardingListWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Посадкова відомість" Height="700" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA">
+
+    <Window.Resources>
+        <Style x:Key="HeaderTextBlock" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#0066CC"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <Style x:Key="InfoTextBlock" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <!-- Рядок для місць -->
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="📋 Посадкова відомість" 
+                   Style="{StaticResource HeaderTextBlock}"/>
+
+        <!-- Інформація про рейс -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" 
+                Padding="15" Margin="0,0,0,15"
+                BorderBrush="#E0E6ED" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Style="{StaticResource InfoTextBlock}">
+                    <Run Text="Рейс: " FontWeight="Bold"/>
+                    <Run Text="{Binding FlightNumber, Mode=OneWay}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource InfoTextBlock}">
+                    <Run Text="Маршрут: " FontWeight="Bold"/>
+                    <Run Text="{Binding Route, Mode=OneWay}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource InfoTextBlock}">
+                    <Run Text="Час відправлення: " FontWeight="Bold"/>
+                    <Run Text="{Binding DepartureTime, StringFormat=\{0:hh\\:mm\}, Mode=OneWay}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource InfoTextBlock}">
+                    <Run Text="Зайнято місць: " FontWeight="Bold"/>
+                    <Run Text="{Binding OccupiedSeats, Mode=OneWay}"/>
+                    <Run Text=" з "/>
+                    <Run Text="{Binding TotalSeats, Mode=OneWay}"/>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- ✅ Схема місць з ScrollViewer -->
+        <Border Grid.Row="2" Background="White" CornerRadius="8"
+                Padding="10" Margin="0,0,0,15"
+                BorderBrush="#E0E6ED" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="🪑 Вибір місця" 
+                           FontWeight="Bold" 
+                           FontSize="16"
+                           Margin="0,0,0,10"
+                           Foreground="#0066CC"/>
+
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Height="250">
+                    <UniformGrid x:Name="SeatGrid"
+                                 Rows="10" Columns="4"
+                                 HorizontalAlignment="Center"
+                                 Margin="0"/>
+                </ScrollViewer>
+            </StackPanel>
+        </Border>
+
+        <!-- Список бронювань -->
+        <Border Grid.Row="3" Background="White" CornerRadius="8" 
+                BorderBrush="#E0E6ED" BorderThickness="1">
+            <DataGrid x:Name="BookingsDataGrid"
+                     ItemsSource="{Binding Bookings}"
+                     AutoGenerateColumns="False"
+                     IsReadOnly="True"
+                     Background="White"
+                     RowBackground="White"
+                     AlternatingRowBackground="#F9FBFD"
+                     GridLinesVisibility="Horizontal"
+                     HorizontalGridLinesBrush="#E8EEF5"
+                     BorderThickness="0"
+                     HeadersVisibility="Column"
+                     FontSize="12"
+                     Margin="1">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="№" 
+                                       Binding="{Binding Id}" 
+                                       Width="60"/>
+                    <DataGridTextColumn Header="Користувач" 
+                                       Binding="{Binding UserId}" 
+                                       Width="100"/>
+                    <DataGridTextColumn Header="Кількість квитків" 
+                                       Binding="{Binding Tickets}" 
+                                       Width="150"
+                                       Foreground="#0066CC"
+                                       FontWeight="Bold"/>
+                    <DataGridTextColumn Header="Час бронювання" 
+                                       Binding="{Binding BookingTime, StringFormat=\{0:dd.MM.yyyy HH:mm\}}" 
+                                       Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Кнопка закриття -->
+        <Button Grid.Row="4" Content="Закрити" 
+                Width="120" Height="35"
+                HorizontalAlignment="Right"
+                Margin="0,15,0,0"
+                Background="#0066CC" 
+                Foreground="White"
+                FontSize="13"
+                FontWeight="Medium"
+                Cursor="Hand"
+                Click="CloseButton_Click">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="6"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+    </Grid>
+</Window>
